@@ -25,15 +25,15 @@ jobs:
       - name: Construir payload flexible
         run: |
           echo '{"files":{}}' > payload.json
-          for f in lista1; do
-            # Comprobamos que el archivo existe y no está vacío (tamaño > 0 bytes)
-            if [ -s "$f.m3u" ]; then
-              jq --arg name "$f.m3u" --rawfile content "$f.m3u" '.files[$name] = {content: $content}' payload.json > tmp.json && mv tmp.json payload.json
-              echo "OK: $f.m3u añadido al payload correctamente."
-            else
-              echo "Aviso: $f.m3u está vacío o la descarga falló."
-            fi
-          done
+                for f in lista1; do
+                  if [ -s "$f.m3u" ] && grep -q "#EXTM3U" "$f.m3u"; then
+                    jq --arg name "$f.m3u" --rawfile content "$f.m3u" '.files[$name] = {content: $content}' payload.json > tmp.json && mv tmp.json payload.json
+                    echo "OK: $f.m3u añadido al payload correctamente."
+                   else
+                     echo "Aviso: $f.m3u no es una lista M3U válida (posible bloqueo Cloudflare)."
+                   fi
+                 done
+
 
       - name: Subir al gist
         env:
