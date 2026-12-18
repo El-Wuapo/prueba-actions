@@ -12,7 +12,7 @@ jobs:
       - name: Descargar listas
         run: |
           # URL completa apuntando directamente al archivo .m3u final
-          URL1="https://k51qzi5uqu5di462t7j4vu4akwfhvtjhy88qbupktvoacqfqe9uforjvhyi4wr.ipns.inbrowser.link/hashes.m3u"
+          URL1="https://ipfs.io/ipns/k51qzi5uqu5dh5qej4b9wlcr5i6vhc7rcfkekhrxqek5c9lk6gdaiik820fecs/hashes.m3u"
           echo "Descargando lista 1..."
           curl -sSL --retry 3 --retry-delay 5 --max-time 30 \
             -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36" \
