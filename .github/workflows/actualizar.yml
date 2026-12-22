@@ -19,12 +19,19 @@ jobs:
             -H "Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8" \
             "$URL1" -o lista1.m3u || true
           head -n 3 lista1.m3u || true
+          URL2="https://ipfs.io/ipns/k51qzi5uqu5di462t7j4vu4akwfhvtjhy88qbupktvoacfqe9uforjvhyi4wr/hashes.m3u"
+          echo "Descargando lista 2..."
+          curl -sSL --retry 3 --retry-delay 5 --max-time 60 \
+            -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36" \
+            -H "Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8" \
+            "$URL2" -o lista2.m3u || true
+          head -n 3 lista2.m3u || true
 
 
       - name: Construir payload flexible
         run: |
           echo '{"files":{}}' > payload.json
-                for f in lista1; do
+                for f in lista1 lista2; do
                   if [ -s "$f.m3u" ] && grep -q "#EXTM3U" "$f.m3u"; then
                     jq --arg name "$f.m3u" --rawfile content "$f.m3u" '.files[$name] = {content: $content}' payload.json > tmp.json && mv tmp.json payload.json
                     echo "OK: $f.m3u añadido al payload correctamente."
